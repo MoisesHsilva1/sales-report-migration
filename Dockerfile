@@ -1,6 +1,10 @@
-FROM maven:3.9.16-eclipse-temurin-25 AS build
+FROM azul-zulu:25.38-25.0.5.1-jdk-headless-debian13 AS build
 
 WORKDIR /workspace
+
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y curl unzip \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY pom.xml .
 COPY .mvn .mvn
@@ -11,9 +15,9 @@ RUN ./mvnw -B dependency:go-offline
 
 COPY src src
 
-RUN ./mvnw -B clean package -DskipTests
+RUN ./mvnw -B clean package
 
-FROM eclipse-temurin:25-jre
+FROM azul-zulu:25.38-25.0.5.1-jre-headless-debian13
 
 WORKDIR /app
 
@@ -24,5 +28,8 @@ COPY --from=build /workspace/target/*.jar app.jar
 USER appuser
 
 EXPOSE 8080
+\
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD ["/bin/sh", "-c", "kill -0 1"]
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
