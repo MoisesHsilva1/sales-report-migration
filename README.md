@@ -77,7 +77,16 @@ Com Maven, ativando o perfil `local` (usa `src/main/resources/application-local.
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
 ```
 
-No IntelliJ IDEA, execute `SalesReportApplication` com o Active profile `local` (já configurado na run configuration versionada). Também é possível usar o arquivo `local.vmoptions` como VM options; ele contém `-Dspring.profiles.active=local`.
+No IntelliJ IDEA, execute `SalesReportApplication` com o Active profile `local` (já configurado na run configuration versionada).
+
+Para rodar o JAR empacotado sem Maven, use o arquivo `local.vmoptions`: ele ativa o perfil `local`, carrega `src/main/resources/application-local.properties` como configuração adicional (o arquivo fica fora do JAR) e limita o heap em 512 MB. Execute a partir da raiz do projeto:
+
+```bash
+./mvnw clean package
+java @local.vmoptions -jar target/sales-report-0.0.1-SNAPSHOT.jar
+```
+
+O mesmo conteúdo também pode ser colado no campo **VM options** de qualquer run configuration.
 
 Sem o perfil `local`, o perfil `default` é ativado automaticamente e exige `SPRING_DATA_MONGODB_URI` por variável de ambiente. Esse é o modo usado em ambientes compartilhados; não há URI nem credenciais padrão no perfil normal.
 

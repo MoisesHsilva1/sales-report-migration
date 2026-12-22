@@ -15,7 +15,7 @@ This is a Spring Boot service using Java 25, Maven, MongoDB, and Flamingock migr
 
 The full suite includes `SalesReportApplicationTests`, a Spring context smoke test configured with `flamingock.management-mode=UNMANAGED`; it validates application startup without executing migrations against MongoDB. Start the dependency with Docker for manual runs that exercise repositories or Flamingock migrations.
 
-The checked-in `application.properties` uses the local development MongoDB credentials from `compose.yaml` so the IntelliJ Spring Boot run configuration works without extra variables. For shared environments, override the connection using an external Spring configuration or environment-specific profile; do not commit production credentials or local environment files.
+`application.properties` resolve `spring.data.mongodb.uri` de `SPRING_DATA_MONGODB_URI`, sem credenciais versionadas. Para execução local, use o perfil `local` com o arquivo ignorado `src/main/resources/application-local.properties` na raiz (que também alimenta o Compose via `env_file`); para ambientes compartilhados, forneça a URI por variável de ambiente ou configuração externa; não commite produção nem arquivos locais de configuração.
 
 ## Coding Style & Naming Conventions
 
@@ -31,4 +31,4 @@ Use Conventional Commits, for example `feat: add channel report` or `fix(migrati
 
 ## Security & Configuration Tips
 
-Local MongoDB defaults are intended for development only. Review connection strings, credentials, and migration effects before deployment, and use environment-provided secrets in shared environments.
+Local MongoDB credentials are development-only. Review connection strings, credentials, and migration effects before deployment, and use environment-provided secrets in shared environments.
