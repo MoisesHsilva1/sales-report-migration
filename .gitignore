@@ -1,6 +1,8 @@
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
+.env
+/src/main/resources/application-local.properties
 !**/src/main/**/target/
 !**/src/test/**/target/
 

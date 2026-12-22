@@ -6,3 +6,4 @@ out
 Dockerfile
 compose.yaml
 README.md
+src/main/resources/application-local.properties
