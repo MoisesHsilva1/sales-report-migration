@@ -5,6 +5,7 @@ import com.example.sales.report.model.CriteriaModel;
 import com.example.sales.report.model.PeriodModel;
 import com.example.sales.report.model.enums.ReportGranularity;
 import com.example.sales.report.model.enums.ReportStatus;
+import io.flamingock.api.annotations.NonLockGuarded;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -19,6 +20,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@NonLockGuarded
 public class SalesReportParams {
 
     private String name;
