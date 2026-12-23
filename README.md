@@ -96,10 +96,10 @@ A aplicação usa a porta `8080` por padrão.
 
 As migrations ficam em `src/main/java/com/example/sales/report/migration` e são descobertas pela anotação `@EnableFlamingock` em `SalesReportApplication`.
 
-- `_0001__MigrationAddReportQ3retailB2B` lê `src/main/resources/migration/report/add-report-q3-retail-b2b-20261101.json` e insere o relatório `REPORT_Q3_RETAIL_B2B` se ele ainda não existir. Documentos criados pela migration recebem o marcador `createdByMigrationId`.
+- `_0001__MigrationAddReportQ3retailB2B` lê `src/main/resources/migration/report/v1/add-report-q3-retail-b2b-20261101.json` e só insere o relatório se a coleção `reports` estiver vazia. Documentos criados pela migration recebem o marcador `createdByMigrationId`.
 - `_0002__CreateSalesReportNameUniqueIndex` garante o índice único `reports_name_unique` sobre `reports.name`. O rollback não remove o índice porque ele pode já existir antes da migration e é uma invariância de integridade.
 
-O rollback do relatório remove apenas documentos com `createdByMigrationId` igual ao ID da migration; relatórios preexistentes nunca são apagados. A inserção é idempotente e o índice único protege contra corridas entre instâncias.
+O rollback do relatório remove apenas documentos com `createdByMigrationId` igual ao ID da migration; relatórios preexistentes nunca são apagados. A migration não salva relatórios quando a coleção `reports` já contém documentos.
 
 O JSON de entrada contém apenas parâmetros aceitos por `SalesReportParams`:
 
