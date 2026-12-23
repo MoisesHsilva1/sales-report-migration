@@ -1,0 +1,16 @@
+{
+  "name": "REPORT_Q4_RETAIL_B2B",
+  "status": "OPEN",
+  "granularity": "YEAR",
+  "period": {
+    "year": 2026,
+    "quarter": 4,
+    "startDate": "2026-10-01",
+    "endDate": "2026-12-31"
+  },
+  "criteria": {
+    "sellingProgram": "RETAIL",
+    "customerRelationship": "B2B"
+  },
+  "branches": []
+}
