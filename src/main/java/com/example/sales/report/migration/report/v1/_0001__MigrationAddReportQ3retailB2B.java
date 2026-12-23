@@ -1,4 +1,4 @@
-package com.example.sales.report.migration.report;
+package com.example.sales.report.migration.report.v1;
 
 import com.example.sales.report.Util;
 import com.example.sales.report.dto.SalesReportParams;
@@ -18,7 +18,7 @@ import java.nio.charset.StandardCharsets;
 @TargetSystem(id = "mongodb")
 @Change(id = "add-report-q3-retail-b2b-20261101", author = "Moises Henrique", transactional = false)
 public class _0001__MigrationAddReportQ3retailB2B {
-    private static final String REPORT_RESOURCE_PATH = "migration/report/add-report-q3-retail-b2b-20261101.json";
+    private static final String REPORT_RESOURCE_PATH = "migration/report/v1/add-report-q3-retail-b2b-20261101.json";
     private static final String REPORT_NAME = "REPORT_Q3_RETAIL_B2B";
 
     @Apply
