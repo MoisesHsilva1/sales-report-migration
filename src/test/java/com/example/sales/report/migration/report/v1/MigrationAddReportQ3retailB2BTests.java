@@ -1,4 +1,4 @@
-package com.example.sales.report.migration.report;
+package com.example.sales.report.migration.report.v1;
 
 import com.example.sales.report.Util;
 import com.example.sales.report.dto.SalesReportParams;
@@ -19,7 +19,7 @@ class MigrationAddReportQ3retailB2BTests {
 
     @Test
     void loadsReportJsonFromClasspath() {
-        String json = migration.loadReportJson("migration/report/add-report-q3-retail-b2b-20261101.json");
+        String json = migration.loadReportJson("migration/report/v1/add-report-q3-retail-b2b-20261101.json");
 
         assertThat(json).contains("REPORT_Q3_RETAIL_B2B");
     }

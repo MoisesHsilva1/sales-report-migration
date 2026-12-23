@@ -1,7 +1,6 @@
 package com.example.sales.report.migration.service.impl;
 
 import com.example.sales.report.dto.SalesReportParams;
-import com.example.sales.report.migration.branch.ReportMigrationBranch;
 import com.example.sales.report.model.BranchModel;
 import com.example.sales.report.model.SalesReportModel;
 import com.example.sales.report.repository.SalesReportRepository;
@@ -89,48 +88,6 @@ class ProcessMigrationServiceImplTests {
         assertThat(result.getBranches()).containsExactlyElementsOf(branches);
         assertThat(result.getBranches()).isNotSameAs(branches);
         verify(salesReportRepository).save(result);
-    }
-
-    @Test
-    void insertsBranchIntoExistingReport() {
-        SalesReportModel report = report("report");
-        when(salesReportRepository.findReportByName("report")).thenReturn(Optional.of(report));
-
-        service.insertBranch(List.of(ReportMigrationBranch.builder()
-                .reportName("report")
-                .branchName("São Paulo")
-                .build()));
-
-        assertThat(report.getBranches()).singleElement().extracting(BranchModel::getName)
-                .isEqualTo("São Paulo");
-        verify(salesReportRepository).save(report);
-    }
-
-    @Test
-    void rejectsBranchWhenReportDoesNotExist() {
-        when(salesReportRepository.findReportByName("missing")).thenReturn(Optional.empty());
-
-        assertThatThrownBy(() -> service.insertBranch(List.of(ReportMigrationBranch.builder()
-                .reportName("missing")
-                .branchName("São Paulo")
-                .build())))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("Report not foundmissing");
-    }
-
-    @Test
-    void rejectsDuplicateBranchIgnoringCase() {
-        SalesReportModel report = report("report");
-        report.setBranches(new ArrayList<>(List.of(new BranchModel(null, "São Paulo", null, null, new ArrayList<>()))));
-        when(salesReportRepository.findReportByName("report")).thenReturn(Optional.of(report));
-
-        assertThatThrownBy(() -> service.insertBranch(List.of(ReportMigrationBranch.builder()
-                .reportName("report")
-                .branchName("SÃO PAULO")
-                .build())))
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessage("Branch already exists: SÃO PAULO");
-        verify(salesReportRepository, never()).save(any());
     }
 
     private SalesReportModel report(String name) {

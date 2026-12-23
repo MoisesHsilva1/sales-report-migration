@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class UtilTests {
 
@@ -31,9 +32,22 @@ class UtilTests {
     }
 
     @Test
-    void returnsNullForNullOrInvalidJson() {
+    void throwsForInvalidJson() {
+        assertThatThrownBy(() -> util.parseJsonToType("secret-payload", ParsedValue.class))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Invalid JSON");
+    }
+
+    @Test
+    void returnsNullForNullJson() {
         assertThat(util.parseJsonToType(null, ParsedValue.class)).isNull();
-        assertThat(util.parseJsonToType("not-json", ParsedValue.class)).isNull();
+    }
+
+    @Test
+    void returnsNullForNullTargetType() {
+        Object result = util.parseJsonToType("{}", null);
+
+        assertThat(result).isNull();
     }
 
     private record ParsedValue(String value) {
